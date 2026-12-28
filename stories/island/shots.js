@@ -61,10 +61,10 @@ shot(at.h4-.1,(u,d,T)=>{ // still holding on
 shot(C0-.12,(u,d,T)=>{ // your crush
  let s=isle('isle',T),k=ease(u/.7);look([0,1.18,2.9-.35*k],[0,1.06,1.2],31);P(s,'ruby',{x:0,y:0,z:1.2,s:1,res:4,focus:1,blob:0},{t:T,legs:'none',mouth:u>.35?'smile':'o',brow:[10,10,0],blush:.35,look:[-.2,.1],tilt:.1*ease(u/.6),lh:[-78,196],rh:[mix(78,104,k),mix(196,30,k)],rk:'open',armsFront:0})
  for(let i=0;i<9;i++){let a=T*.5+i*.7;halo(s,Math.cos(a)*(.7+.35*rand(i)),1.1+Math.sin(a*1.3)*.55,1.0,.22+.14*Math.sin(T*4+i*2),'#ffd6ec',.8)}shoot(s,{blur:15,glow:.3})})
-shot(end('h4')+.02,(u,d,T)=>{ // oh no
+shot(end('h4')-.5,(u,d,T)=>{ // oh no
  let s=isle('isle',T);look([.1,1.12,3.1],[.05,1.05,1.2],33);let k=clamp(u/.4);Z(s,{x:0,y:0,z:1.2,s:1,res:4,focus:1,blob:0,sq:.07*Math.exp(-7*u)*Math.cos(22*u)},{...OFF,t:T,noblink:1,wide:1,tiny:1,weed:1,blush:.9*k,mouth:'awk',brow:[18,18,.2],lh:[-84,150],rh:[84,150],armsFront:1});shoot(s,{blur:15})})
 const H0=part('h5',.58)
-shot(at.h5-.12,(u,d,T)=>{ // the sign
+shot(at.h5+.12,(u,d,T)=>{ // the sign
  let s=isle('isle',T);hold(u,d,[-.2,1.35,4.9],[-.1,1.05,0],37,.2);prop(s,'post','post',{x:0,y:0,z:-.6,s:1.05,rz:-.05});Z(s,{x:-1.55,y:0,z:.1,s:1,res:2.6},{...OFF,t:T,turn:.8,look:[1,-.2],mouth:'flat',brow:[10,4,.2],weed:1});P(s,'ruby',{x:1.55,y:0,z:.1,s:.98,res:2.6},{t:T,turn:-.8,look:[-1,-.2],mouth:'o',brow:[8,8,0],rh:[94,64],rk:0});shoot(s)})
 shot(H0-.06,(u,d,T)=>{ // one hundred days
  let s=isle('isle',T),q=1-Math.exp(-2.6*Math.max(0,u-.25));glide(q,[[0,1.6,6.2],[0,1.5,0],38],[[3,11.5,30],[0,1.2,-1],36]);let k=mix(1,3.1,q)

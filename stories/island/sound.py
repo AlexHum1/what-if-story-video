@@ -37,7 +37,7 @@ def soundtrack(path, q):
     F(P('h3', .53)-.1, whoosh(1.5, 150, 2500), .3); F(land, thud(), .5); splash(land, .16); boing(land+.1)
     # the island: soft surf under everything after the storm
     bed(land, END-.3, 200, 1400, .022, .16, .7)
-    spark(P('h4', .55), .06, 7); boing(end_['h4']+.02, .12); F(P('h5', .58)+.02, thud(), .5); F(P('h5', .58), burst(.5, 200, 3000, .001, .1), .16); F(P('h5', .58)+.25, whoosh(1.4, 150, 1200), .13)
+    spark(P('h4', .55), .06, 7); boing(end_['h4']-.48, .12); F(P('h5', .58)+.02, thud(), .5); F(P('h5', .58), burst(.5, 200, 3000, .001, .1), .16); F(P('h5', .58)+.25, whoosh(1.4, 150, 1200), .13)
     for n, d in (('d1', .3), ('d4', .15), ('d5', .15), ('d6', .15), ('d7', .25), ('g1', .4)): F(at[n]-d, thud(), .16); knock(at[n]-d, .13)
     [F(t, burst(.09, 1200, 5000, .01, .03), .05) for t in np.arange(at['d4']-.1, P('d4', .48), .13)]
     f = P('d4', .5); F(f-.05, whoosh(.5, 200, 2500), .22); [knock(f+.2+.11*i+.04*np.sin(i*7), .05) for i in range(int((P('d4', .83)-f)/.11))]; F(P('d4', .83), whoosh(.7, 100, 800), .2)
