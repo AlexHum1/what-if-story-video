@@ -1,0 +1,22 @@
+[
+["h1", "Giant wave. Broken boat. Hungry shark.", "tense", 0.12],
+["h2", "Swim!", "shout", 0.1],
+["h3", "You grab a hand, you kick, and you wash up on a tiny island!", "cheer", 0.06],
+["h4", "And the hand belongs to... your crush.", "n", 0.12],
+["h5", "And the next boat? It comes in one hundred days.", "n", 0.12],
+["d1", "Day one. You try to say something cool.", "n", 0.8],
+["d2", "I like... sand.", "zip", 0.35],
+["d3", "Great. We have a lot of it.", "ruby", 0.6],
+["d4", "Day nine. You make a fire. Well, she makes the fire. You make the smoke.", "n", 0.6],
+["d5", "Day thirty. A crab steals your dinner. You both chase it for an hour.", "n", 0.6],
+["d6", "Day fifty-two. You've got a house, a pet crab, and a secret handshake.", "n", 0.5],
+["d7", "And by day eighty, you kind of forget to count.", "soft", 0.7],
+["g1", "Then, on day ninety-seven, something in the sand starts to glow.", "tense", 0.9],
+["g2", "You put them on. And...", "n", 0.5],
+["g3", "You can fly!", "cheer", 0.3],
+["g4", "You could carry you both home. Tonight.", "n", 0.5],
+["g5", "Hey! What did you find?", "ruby", 0.7],
+["g6", "But at home, she sits at a different table. And all of this would be over.", "soft", 0.8],
+["g7", "Um. Nothing.", "zip", 0.9],
+["e1", "Three days left. What would you do?", "n", 1.0]
+]
