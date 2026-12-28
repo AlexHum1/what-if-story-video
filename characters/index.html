@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><title>Zippzy • character check</title>
+<style>@font-face{font-family:Ink;src:url(../assets/font.woff2);font-weight:300 800}body{background:#100e24;margin:3vh auto;width:min(94vw,1200px)}canvas{width:100%}input{width:100%}</style>
+<canvas width=1920 height=1080></canvas><input id=seek type=range min=0 max=174 value=0>
+<script>const can=document.querySelector('canvas');let c=can.getContext('2d')</script>
+<script src=../draw.js></script><script src=../timing.js></script><script src=../rain.js></script><script src=../details.js></script>
+<script src=../stories/numbers/cast.js></script><script src=zippzy.js></script><script src=../vendor/three.min.js></script><script src=../stories/numbers-3d/digits.js></script>
+<script>
+const load=src=>new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
+const setup=f=>{c.save();c.setTransform(can.width/1200,0,0,can.height/675,0,0);c.globalAlpha=1;c.lineCap='round';c.lineJoin='round';f();c.restore()}
+// Six poses on one page.
+function sheet(){setup(()=>{box(0,0,1200,675,0,radial(600,300,760,'#5fe0e0','#1aa9b8','#0c6f8c'))
+ let P=[['Glasses on',{mouth:'laugh',cross:1,tilt:.12,brow:[4,4,0]}],['Glasses off',{glasses:'off',mouth:'smile',brow:[4,4,0]}],['In his hand',{...zippzyGlasses(1),mouth:'smirk',look:[.5,.4],open:.7,brow:[2,8,.2]}],['Pushed up',{glasses:'up',mouth:'grin',rh:[118,40],rk:'open'}],['Shocked',{glasses:'off',wide:1,mouth:'gasp',brow:[12,12,0],sweat:1,lh:[-104,120],rh:[104,120],lk:'open',rk:'open'}],['Suspicious',{mouth:'flat',brow:[-4,-4,.9],cross:1,tilt:-.06,turn:.4}]]
+ P.forEach(([n,p],i)=>{let x=210+(i%3)*390,y=96+Math.floor(i/3)*334;person('zippzy',{x,y,s:.8,t:.5,noblink:1,...p,legs:'none'});box(x-86,y+186,172,36,18,'#0b2f55');let z=Math.min(150,n.length*11);txt(n,x-z/2,y+204,z,19,'#fff',700)})})}
+// Seven seconds in the 3D street: on, off, a look around, back on, laugh.
+function render(f){let T=f/25,s=W3.world('town');W3.begin();s.sunAt(0,0,-3)
+ setup(()=>{let q=ease(T/7),off=clamp((T-1.2)/.9),on=clamp((T-4.4)/.9),k=off*(1-on),out=k>=1,laugh=T>5.4,hop=laugh?Math.abs(Math.sin((T-5.4)*9))*.05*Math.max(0,1-(T-5.4)/1.4):0
+  W3.look([mix(.55,-.35,q),1.35,mix(3.2,2.6,q)],[0,.93,0],34)
+  let P={t:T,noblink:k>0&&!out,mouth:laugh?'laugh':out?(T>3.2?'o':'smile'):T<1?'grin':'smirk',brow:laugh?[7,7,0]:out&&T>3.2?[10,10,0]:[3,3,0],look:out?[Math.sin((T-2)*2.6),-.15]:[.2,0],turn:out?.4*Math.sin((T-2)*2.6):0,wide:out&&T>3.2,tilt:laugh?.1*Math.sin(T*6):.03*Math.sin(T*2),rh:[78,196]}
+  if(k>0)Object.assign(P,zippzyGlasses(k));if(laugh)P.cross=ease((T-5.4)/.35)
+  W3.put(s,'z','zippzy',{x:0,y:-.05+hop,z:0,res:4,focus:1,ground:-.05},P);W3.shoot(s,{blur:9})})}
+window.ready=document.fonts.load('800 80px Ink').then(()=>load('../stories/numbers-3d/world.js')).then(()=>{if(!location.search)render(0)});seek.oninput=()=>render(+seek.value)
+</script>
