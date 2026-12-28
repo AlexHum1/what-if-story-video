@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>The Number • 3D worlds demo</title>
+<style>@font-face{font-family:Ink;src:url(../../assets/font.woff2);font-weight:300 800}body{background:#100e24;color:white;margin:3vh auto;width:min(94vw,1200px);font:16px Ink,Arial}canvas{width:100%;display:block;margin-bottom:14px}input{width:70%}</style>
+<canvas width=1920 height=1080></canvas><button id=go>Play / stop</button> <input id=seek type=range min=0 value=0> <span id=pos></span>
+<script>const can=document.querySelector('canvas');let c=can.getContext('2d')</script>
+<script src=../../draw.js></script><script src=../../timing.js></script><script src=../../rain.js></script><script src=../../details.js></script>
+<script src=../numbers/voice-aiden/durations.js></script><script src=../numbers/cast.js></script><script src=../numbers/places.js></script><script src=../numbers/story.js></script>
+<script src=../../vendor/three.min.js></script><script src=digits.js></script>
+<script>
+const load=src=>new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
+let timer;function draw(){demo3d.render(+seek.value);pos.textContent=(seek.value/25).toFixed(2)+' s'}
+go.onclick=()=>{if(timer){clearInterval(timer);timer=0}else timer=setInterval(()=>{seek.value=(+seek.value+1)%demo3d.total;draw()},40)};seek.oninput=draw
+// The sign textures need the font, so the worlds load after it.
+window.ready=document.fonts.load('800 80px Ink').then(()=>load('world.js')).then(()=>load('shots.js')).then(()=>{seek.max=demo3d.total-1;if(!location.search.includes('render'))draw()})
+</script>
