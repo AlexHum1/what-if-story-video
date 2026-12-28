@@ -169,5 +169,5 @@ function shoot(s,o={}){
  }else{view.layers.set(0);gl.render(s,view);q.drawImage(gl.domElement,0,0)}
  let g=o.glow??.2;if(g){tmp.width=w/8;tmp.height=h/8;let t=tmp.getContext('2d');t.filter='blur('+w/240+'px) brightness(.92) contrast(1.35)';t.drawImage(can,0,0,w/8,h/8);q.globalCompositeOperation='soft-light';q.globalAlpha=g*1.6;q.drawImage(tmp,0,0,w,h);q.globalCompositeOperation='screen';q.globalAlpha=g*.55;q.drawImage(tmp,0,0,w,h);q.globalAlpha=1;q.globalCompositeOperation='source-over'}
  q.restore()}
-return {T,PX,gl,Kit,world,put,card,numeral,spring,twirl,look,view,begin,shoot,V,rand,live:m=>live.push(m)}
+return {worlds,tree,lamp,house,sign,sky,lights,T,PX,gl,Kit,world,put,card,numeral,spring,twirl,look,view,begin,shoot,V,rand,live:m=>live.push(m)}
 })()
