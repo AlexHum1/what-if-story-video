@@ -1,0 +1,2 @@
+const voiceLength={"hook": 3.62, "baker": 1.31, "mail": 1.82, "milo": 3.78, "what": 0.99, "lies": 1.97, "stand": 3.07, "liar": 1.23, "change": 3.01, "right": 1.62, "except": 3.02, "home": 3.08, "twelve": 2.27, "gran": 2.75, "photo": 3.44, "up": 1.11, "not": 1.71, "thought": 2.59, "wait": 1.8, "envelope": 2.75, "invite": 3.54, "still": 2.17, "skate": 2.27, "forget": 2.67}
+const voiceMarks={"hook": 1.991, "baker": 0.95, "mail": 1.18, "milo": 3.12, "lies": 1.45, "change": 2.5, "home": 1.95, "up": 0.555, "thought": 1.088, "wait": 1.12, "envelope": 1.595, "invite": 2.5}

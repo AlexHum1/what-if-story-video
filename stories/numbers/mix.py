@@ -63,11 +63,11 @@ def soft(bus, a, b, beat=.75, kind='warm', gain=1.):
             for m in ch[1:]: add(bus, t, pad(m, L), .03*gain, .1)
         add(bus, t, piano(note+12), .13*gain, .2); k += 1
 
-def soundtrack(path, story):
+def soundtrack(path, story, folder='voice'):
     q = story['cues']; end = q['end']; N = int(end*SR)
     voice, music, fx = np.zeros((2, N)), np.zeros((2, N)), np.zeros((2, N)); talk = np.zeros(N)
     for name, t in story['voice'].items():
-        a, r = sf.read(here/'voice'/f'{name}.wav'); n = int(len(a)*SR/r)
+        a, r = sf.read(here/folder/f'{name}.wav'); n = int(len(a)*SR/r)
         s = np.fft.rfft(a); out = np.zeros(n//2+1, complex); out[:len(s)] = s[:len(out)]; a = np.fft.irfft(out, n)
         a *= .11/np.sqrt(np.mean(a[np.abs(a) > .02]**2)); i = int(t*SR); add(voice, t, a); talk[max(0, i-3000):i+n] = 1
     # Music follows the story: playful, silent, tender, warm, sneaky, ending.

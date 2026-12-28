@@ -8,3 +8,7 @@ A 66-second English story: what if you saw a number above everyone's head?
 - `mix.py`: music and effects, all synthesised.
 - `index.html`: silent preview with a slider.
 - `python render.py --out renders`: 1920x1080 MP4 with sound, plus an SRT caption file. Set `CHROMIUM` to use a particular browser.
+
+## Other voices
+
+`voice/` is the original narration. `voice-aiden/` is Qwen3-TTS speaker Aiden: `voice_qwen.py` makes the raw takes (`except=6 change=7` picks the takes used), `fit_voice.py` trims them and finds the key words, and `python render.py --voice voice-aiden` renders with them. The picture re-times itself. Preview with `index.html?voice=voice-aiden`.

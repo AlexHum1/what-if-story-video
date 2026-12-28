@@ -7,14 +7,14 @@ from playwright.sync_api import sync_playwright
 import mix
 here = Path(__file__).resolve().parent
 
-def open_page(p):
+def open_page(p, voice):
     exe = os.environ.get('CHROMIUM')
     page = p.chromium.launch(executable_path=exe, args=['--allow-file-access-from-files']).new_page()
-    page.goto((here/'index.html').as_uri()); page.evaluate('window.ready'); return page
+    page.goto((here/'index.html').as_uri()+(f'?voice={voice}' if voice != 'voice' else '')); page.evaluate('window.ready'); return page
 def part(job):
-    a, b, width, file = job
+    a, b, width, file, voice = job
     with sync_playwright() as p:
-        page = open_page(p); page.evaluate('w=>{can.width=w;can.height=w*9/16}', width)
+        page = open_page(p, voice); page.evaluate('w=>{can.width=w;can.height=w*9/16}', width)
         ff = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-r', '25', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', file], stdin=sp.PIPE)
         for f in range(a, b):
             ff.stdin.write(base64.b64decode(page.evaluate("f=>{render(f);return can.toDataURL('image/jpeg',.95).split(',')[1]}", f)))
@@ -22,15 +22,15 @@ def part(job):
     return file
 def stamp(t): ms = round(t*1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', type=Path, default=here/'renders'); ap.add_argument('--workers', type=int, default=4); ap.add_argument('--width', type=int, default=1920); o = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', type=Path, default=here/'renders'); ap.add_argument('--workers', type=int, default=4); ap.add_argument('--voice', default='voice', help='voice folder, such as voice-aiden'); ap.add_argument('--width', type=int, default=1920); o = ap.parse_args()
     o.out.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as p: page = open_page(p); story = page.evaluate('story'); lengths = page.evaluate('voiceLength')
+    with sync_playwright() as p: page = open_page(p, o.voice); story = page.evaluate('story'); lengths = page.evaluate('voiceLength')
     lines = json.loads((here/'script.json').read_text())
-    (o.out/'the-number.srt').write_text('\n'.join(f"{i+1}\n{stamp(story['voice'][n])} --> {stamp(story['voice'][n]+lengths[n]+.15)}\n{text}\n" for i, (n, text, *_) in enumerate(lines)))
+    name = 'the-number'+o.voice.removeprefix('voice'); (o.out/f'{name}.srt').write_text('\n'.join(f"{i+1}\n{stamp(story['voice'][n])} --> {stamp(story['voice'][n]+lengths[n]+.15)}\n{text}\n" for i, (n, text, *_) in enumerate(lines)))
     with tempfile.TemporaryDirectory() as tmp:
-        total, k = story['total'], o.workers*2; jobs = [(total*i//k, total*(i+1)//k, o.width, f'{tmp}/{i:02}.mp4') for i in range(k)]
+        total, k = story['total'], o.workers*2; jobs = [(total*i//k, total*(i+1)//k, o.width, f'{tmp}/{i:02}.mp4', o.voice) for i in range(k)]
         with ProcessPoolExecutor(o.workers) as pool:
-            files = pool.map(part, jobs); mix.soundtrack(tmp+'/mix.wav', story); files = list(files)
+            files = pool.map(part, jobs); mix.soundtrack(tmp+'/mix.wav', story, o.voice); files = list(files)
         Path(tmp, 'list.txt').write_text(''.join(f"file '{f}'\n" for f in files))
-        sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', tmp+'/list.txt', '-i', tmp+'/mix.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', o.out/'the-number.mp4'], check=True)
+        sp.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', tmp+'/list.txt', '-i', tmp+'/mix.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', o.out/f'{name}.mp4'], check=True)
 if __name__ == '__main__': main()

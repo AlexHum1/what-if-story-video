@@ -1,8 +1,10 @@
 // "The Number": timing, shots and sound cues. All times are in seconds.
 const lead={hook:.35,baker:.4,mail:.4,milo:.5,what:.35,lies:.35,stand:.55,liar:.3,change:.75,right:.5,except:1.0,home:1.15,twelve:.6,gran:.45,photo:.8,up:.6,not:1.25,thought:.35,wait:1.7,envelope:1.0,invite:.45,still:1.9,skate:.4,forget:2.5}
 const at={},line_={};{let t=0;for(let k in lead){t+=lead[k];at[k]=t;line_[k]=t;t+=voiceLength[k]}at.end=t+1.9}
+// Key words inside a line. Other voices supply their own times as voiceMarks.
+const mark=(k,d)=>at[k]+((typeof voiceMarks==='undefined'?{}:voiceMarks)[k]??d)
 const total=Math.round(at.end*25)
-const T_NUMBERS=at.hook+1.75,T_47=at.milo+2.2,T_48=at.change+1.95,T_GRAN=at.home+1.25,T_UP=at.up+.55,T_PINK=at.thought+.9,T_49=at.invite+2.35,T_SLIP=at.skate+voiceLength.skate+.12,T_CRASH=T_SLIP+1.35
+const T_NUMBERS=mark('hook',1.75),T_2=mark('baker',.42),T_0=mark('mail',.46),T_47=mark('milo',2.2),T_48=mark('change',1.95),T_GRAN=mark('home',1.25),T_UP=mark('up',.55),T_PINK=mark('thought',.9),T_MEMORY=mark('wait',.72),T_PAPER=mark('envelope',1.55),T_49=mark('invite',2.35),T_SLIP=at.skate+voiceLength.skate+.12,T_CRASH=T_SLIP+1.35
 const io=(u,a,b)=>ease((u-a)/(b-a))
 // Shots: [start, draw(seconds into the shot, shot length, story time)]
 const shots=[
@@ -14,7 +16,7 @@ const shots=[
   board(x,600,.86,wob(u,1.4,.02));person('you',{x,y:348+wob(u,1.4,3),s:.78,t:T,legs:'ride',lh:[-104,128],rh:[104,120],lk:'open',rk:'open',tilt:.05,mouth:'smile',turn:.6})
   for(let i=0;i<4;i++)line(x-120-i*30,500+i*24,x-190-i*42,500+i*24,'#ffffffaa',5)
  })}],
-[at.hook+1.02,(u,d,T)=>{ // rub the eyes
+[T_NUMBERS-.73,(u,d,T)=>{ // rub the eyes
  show('street',800,390,1.3,5);let r=u<.5
  person('you',{x:600,y:330,s:2.05,t:T,noblink:1,open:r?.02:1,wide:!r,look:[0,-1],mouth:r?'flat':'o',brow:r?[-6,-6,.4]:[14,14,0],armsFront:r,lh:r?[-37+wob(u,6,6),8+wob(u,9,3)]:[-90,190],rh:r?[37+wob(u,6,6),8-wob(u,9,3)]:[90,190],tilt:r?wob(u,5,.02):0})
  }],
@@ -29,11 +31,11 @@ const shots=[
  person('baker',{x:560,y:372,s:1.42,t:T,legs:'none',happy:u>.5,mouth:'smile',tilt:wob(u,.6,.04),lh:[-96,140],rh:[110,112],rk:'open',blush:.6,over:()=>{}})
  box(-20,612,1240,80,0,grad(0,612,0,675,'#c98546','#8a4e25'),K,5);box(-20,600,1240,16,0,'#e6ab66',K,4)
  for(let i=0;i<5;i++)group(860+i*48,596-(i%2)*8,1.05,()=>{path('M-40 6Q-34 -42 0 -44Q34 -42 40 6Q20 -14 0 -12Q-20 -14 -40 6Z',grad(0,-44,0,6,'#ffd58a','#c1762b'),K,4);path('M-16 -38l-6 24M14 -38l8 24',null,'#8a4e25',3)})
- number(900,215,150,2,2,1,{pop:pop(u-.62),t:T})}],
+ number(900,215,150,2,2,1,{pop:pop(T-T_2),t:T})}],
 [at.mail-.2,(u,d,T)=>{ // mailman
  show('street',1330-u*20,400,1.35,4)
  person('mail',{x:480,y:300,s:1.28,t:T,legs:'stand',open:.48,mouth:'flat',brow:[-6,-6,.1],look:[.6,.3],lh:[-70,186],rh:[104,142],turn:.4,over:()=>group(112,120,1,()=>{for(let i of [2,1,0])group(i*5,-i*6,1,()=>{box(-40,-28,80,52,3,'#fffaf0',K,4);path('M-40 -26L0 6L40 -26',null,K,3)},.12+i*.05)})})
- number(870,250,170,0,0,1,{pop:pop(u-.66),t:T,col:'grey'})}],
+ number(870,250,170,0,0,1,{pop:pop(T-T_0),t:T,col:'grey'})}],
 [at.milo-.3,(u,d,T)=>{ // hall
  let s=1+.12*ease(u/d);cam(620+40*ease(u/d),350,s,()=>{show2('hall')
   person('a',{x:470,y:352,s:.72,t:T,look:[1,0],turn:.6});number(470,240,46,3,3,1,{t:T})
@@ -63,7 +65,7 @@ const shots=[
   let px=u<.6?-210+240*clamp((u-.05)/.5):u<1.12?70+250*clamp((u-.6)/.5):u<1.4?62+266*k:326-250*clamp((u-1.4)/.25),py=u<1.12?-20+26*Math.sin(u*34):u<1.4?36:66
   group(px+6,py,1,()=>{limb(330,330,250,250,120,150,96,cast.you.top,cast.you.topDark,cast.you.topLight);path('M0 0L16 -26L120 78L98 100Z','#ffcf3a',K,5);path('M0 0L16 -26L26 -16L10 10Z','#ffe9c9',K,4);box(74,66,120,96,46,'#fff',K,6);for(let j of [0,1,2])box(52+j*8,60+j*28,70,30,15,'#fff',K,5)})
  }))}],
-[at.lies+1.55,(u,d,T)=>{
+[mark('lies',1.55),(u,d,T)=>{
  show('hall',400,360,1.5,6)
  person('you',{x:600,y:380,s:2.2+.12*u,t:T,legs:'none',noblink:1,open:.55,look:[.2,.1],brow:[10,-8,.3],mouth:'smirk',tilt:-.08,rh:[44,104],rk:'point'})}],
 [at.stand-.25,(u,d,T)=>{ // class
@@ -149,7 +151,7 @@ const shots=[
 [at.wait-.7,(u,d,T)=>{ // realise
  show('living',450,330,1.45,6);let k=u>.75
  person('you',{x:600,y:380,s:2.25,t:T,legs:'none',noblink:1,open:1,wide:k,look:k?[0,0]:[.7,-.3],brow:k?[16,16,-.4]:[6,6,0],mouth:k?'o':'smile',tilt:k?0:.08})}],
-[at.wait+.72,(u,d,T)=>{ // memory of Milo
+[T_MEMORY,(u,d,T)=>{ // memory of Milo
  show('classroom',900,330,1.5,6)
  person('milo',{x:600,y:470,s:1.8+.05*u,t:T,legs:'none',noblink:1,open:.72,look:[0,.9],brow:[4,4,-1.1],mouth:'sad'})
  number(600,105,115,48,48,1,{t:T,col:'pink'})
@@ -160,7 +162,7 @@ const shots=[
   person('milo',{x:810,y:320,s:.92,t:T,turn:-.4,look:[-.2,.9],open:.7,mouth:'wobble',brow:[2,2,-1],blush:.8,sweat:1,rh:[70,190],lh:[mix(-74,-168,k),mix(190,140,k)],over:()=>group(mix(-74,-168,k)-22,mix(190,140,k)-12,.62,()=>envelope())})
   number(810,166,72,48,48,1,{t:T,col:'pink'})
  })}],
-[at.envelope+1.55,(u,d,T)=>{ // envelope
+[T_PAPER,(u,d,T)=>{ // envelope
  show('yard',700,400,1.6,7);limb(1260,600,1080,520,880,430,130,'#f4f0ff','#c9bfe4','#fff')
  group(560,340,2.5+.12*u,()=>envelope(),-.05);group(850,425,1,()=>{box(-60,-60,170,130,56,'#fff',K,7);for(let i of [0,1,2])box(-96,-52+i*38,96,36,18,'#fff',K,6)})}],
 [at.invite-.2,(u,d,T)=>{ // invitation
@@ -172,7 +174,7 @@ const shots=[
   let W=['Come if you want','Wanna come?','You can say no','Please come'];for(let [i,w] of W.entries()){let y=-14+i*56,k=clamp((u-.35-i*.3)/.22);if(u<.1+i*.3)continue;c.globalAlpha=i<3?.75:1;txt(w,-300,y,i<3?270:300,i<3?28:40,i<3?'#6d648c':'#34207c',650);c.globalAlpha=1;if(i<3&&k>0)path('M-310 '+(y+6)+'L'+(-310+300*k)+' '+(y-8*k),null,'#e0322f',7)}
   group(210,90,1,()=>{path('M-96 30H96V104H-96Z',grad(0,30,0,104,'#ffb3c8','#f07a9c'),K,5);path('M-96 30H96V48Q80 72 64 50Q48 74 32 50Q16 74 0 50Q-16 74 -32 50Q-48 74 -64 50Q-80 72 -96 48Z','#fff',K,4);for(let x of [-50,0,50]){box(x-5,-14,10,44,2,'#4bb5ab',K,3);group(x,-24,.9+.12*Math.sin(T*13+x),()=>path('M0 -22Q14 0 0 8Q-14 0 0 -22Z','#ffcf3a','#f08a0c',4))}})
  },.02)}],
-[at.invite+1.95,(u,d,T)=>{ // Milo looks up
+[T_49-.4,(u,d,T)=>{ // Milo looks up
  show('yard',850,370,1.5,6);let k=clamp((T-T_49)/.4)
  person('milo',{x:600,y:475,s:1.7,t:T,legs:'none',noblink:u<1,open:k>.5?1:.75,look:k>.5?[-.4,-.1]:[0,.8],brow:[6,6,-1+.5*k],mouth:u>1.35?'smile':'wobble',blush:1,tilt:.05})
  number(600,112,130,48,49,k,{t:T,col:'pink'})}],
@@ -220,7 +222,7 @@ function granChair(x,y,s,t,p,big){group(x,y,s,()=>{
  box(-150,226,300,60,16,grad(0,226,0,286,'#d0714a','#8f3f34'),K,7)
  for(let d of [-1,1]){box(d*150-38,116,76,170,34,grad(0,116,0,286,'#ee9a68','#b8573d'),K,7);box(d*128-12,284,24,24,3,'#5f3a2a',K,5)}
 })}
-const story={voice:line_,total,cues:{numbers:T_NUMBERS,baker:at.baker+.42,mail:at.mail+.46,n47:T_47,n48:T_48,shout:at.liar,right:at.right,silence:at.except-.35,resume:at.home-.4,gran:T_GRAN+1,shock:at.gran-.15,up:T_UP,pink:T_PINK,memory:at.wait+.72,envelope:at.envelope-.4,paper:at.envelope+1.55,card:at.invite-.2,n49:T_49,five:at.invite+voiceLength.invite+.4,still:at.still-.3,slip:T_SLIP,crash:T_CRASH,write:at.lies-.15,cuts:shots.map(s=>s[0]),end:total/25}}
+const story={voice:line_,total,cues:{numbers:T_NUMBERS,baker:T_2,mail:T_0,n47:T_47,n48:T_48,shout:at.liar,right:at.right,silence:at.except-.35,resume:at.home-.4,gran:T_GRAN+1,shock:at.gran-.15,up:T_UP,pink:T_PINK,memory:T_MEMORY,envelope:at.envelope-.4,paper:T_PAPER,card:at.invite-.2,n49:T_49,five:at.invite+voiceLength.invite+.4,still:at.still-.3,slip:T_SLIP,crash:T_CRASH,write:at.lies-.15,cuts:shots.map(s=>s[0]),end:total/25}}
 function render(f){
  let T=f/25,i=shots.length-1;while(shots[i][0]>T+.001)i--
  let a=shots[i][0],b=i+1<shots.length?shots[i+1][0]:total/25
