@@ -1,9 +1,11 @@
 """Trim raw takes, find the key words and write a voice folder the story can use.
-Usage: python fit_voice.py RAW_DIR VOICE_DIR"""
+Usage: python fit_voice.py RAW_DIR VOICE_DIR [LONGEST_PAUSE]
+Pauses stay as spoken unless LONGEST_PAUSE (seconds) is given. The pictures follow the voice, never the reverse."""
 import json, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 here = Path(__file__).parent; raw, out = Path(sys.argv[1]), Path(sys.argv[2]); out.mkdir(exist_ok=True)
+cap = float(sys.argv[3])*100 if len(sys.argv) > 3 else 1e9
 length, marks = {}, {}
 for name, *_ in json.loads((here/'script.json').read_text()):
     a, sr = sf.read(raw/f'{name}.wav'); h = int(.01*sr); peak = np.abs(a).max()
@@ -16,7 +18,7 @@ for name, *_ in json.loads((here/'script.json').read_text()):
             n = 0
             while quiet[i-1-n]: n += 1
             if n >= 12: gaps.append(len(keep)*.01)
-        if run <= 38 or i > last: keep.append(a[i*h:(i+1)*h])
+        if run <= cap or i > last: keep.append(a[i*h:(i+1)*h])
     b = np.concatenate(keep); n = int(.02*sr); b[-n:] *= np.linspace(1, 0, n)
     sf.write(out/f'{name}.wav', b/np.abs(b).max()*.8, sr); length[name] = round(len(b)/sr, 3)
     share = lambda x: x*length[name]

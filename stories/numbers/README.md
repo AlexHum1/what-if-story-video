@@ -11,4 +11,4 @@ A 66-second English story: what if you saw a number above everyone's head?
 
 ## Other voices
 
-`voice/` is the original narration. `voice-aiden/` is Qwen3-TTS speaker Aiden: `voice_qwen.py` makes the raw takes (`except=6 change=7` picks the takes used), `fit_voice.py` trims them and finds the key words, and `python render.py --voice voice-aiden` renders with them. The picture re-times itself. Preview with `index.html?voice=voice-aiden`.
+`voice/` is the original narration. `voice-aiden/` is Qwen3-TTS speaker Aiden: `voice_qwen.py` makes the raw takes (`except=6 change=7` picks the takes used), `fit_voice.py` trims the ends and finds the key words (the takes here also had pauses capped with `0.38`; leave that off for new stories so the voice keeps its own pacing), and `python render.py --voice voice-aiden` renders with them. The picture re-times itself. Preview with `index.html?voice=voice-aiden`.
