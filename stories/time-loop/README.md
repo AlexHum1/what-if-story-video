@@ -3,7 +3,7 @@
 A 63-second comedy with a serious turn: 3D worlds, flat inked characters, no Zippzy. The voice comes first: every shot is timed from the recorded lines.
 
 - `script.py` writes `script.json`. The first three lines are the hook: the loss, the loop and the way out land in the first 15 seconds.
-- `voice.py MODEL_DIR RAW_DIR` records with Qwen3-TTS, speaker Aiden, seed 5. In the cloud, download the model with `HF_HUB_DISABLE_XET=1`. `fit.py RAW_DIR` trims the takes and writes `voice/lines.js`.
+- `voice.py MODEL_DIR RAW_DIR` records with Qwen3-TTS, speaker Aiden, seed 5 except `c1=3`. In the cloud, download the model with `HF_HUB_DISABLE_XET=1`. `fit.py RAW_DIR` trims the takes and writes `voice/lines.js`.
 - `cast.js` draws the two players (poses, outfits, hats). `worlds.js` has the café, bedroom, table, pieces and the scratched underside. `men(scene, fen)` sets up any position.
 - `shots.js` has the 39 shots. `CUT` holds the second inside each line where the picture changes, so check it after a new take.
 - `sound.py` makes the effects and the score. Its `NAMES` follow the order of the shots, so update that list when a shot is added or removed.

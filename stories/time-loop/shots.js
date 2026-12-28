@@ -21,7 +21,7 @@ const LOOPS=[[0,1,at.a2-.15],[at.b1-.1,2,at.b2-.25],[at.b2-.1,40,at.b4-.35],[at.
 const MONT=[[.0,412],[.2,977],[.4,1504],[.6,2288],[.8,3101]]
 const tag=(n,u,k=1)=>{if(u<=0)return;let v=n.toLocaleString('en-US');group(54,92,1,()=>{big('LOOP',0,-8,30,'#fff',u);big(v,0,52,68,'#ffcb32',u-.06)})}
 // Seconds into each line where the picture changes, on a word of the recorded take. Check these again after a new take.
-const CUT={a1:[1.1,2.35],a2:[1.2],a3:[.86,1.98,3.05],b1:[.9,2.42],b2:[1.0,2.0],b3:[1.9],b4:[1.28],b5:[1.8],b6:[2.35,4.3],c1:[1.22],c2:[1.95,3.1,4.4],c4:[2.75,4.12]}
+const CUT={a1:[1.1,2.35],a2:[1.2],a3:[.86,1.98,3.05],b1:[.9,2.42],b2:[1.0,2.0],b3:[1.9],b4:[1.28],b5:[1.8],b6:[2.35,4.3],c1:[1.42],c2:[1.95,3.1,4.4],c4:[2.75,4.12]}
 const cutAt=(n,i)=>at[n]+CUT[n][i]
 function TAGS(T){for(let [a,n,b] of LOOPS)if(T>=a&&T<b)tag(n,a?T-a-.12:T-.15)
  let a=at.b6-.15,b=cutAt('b6',0);if(T>=a&&T<b){let q=(T-a)/(b-a),i=MONT.length-1;while(i&&MONT[i][0]>q)i--;let lo=MONT[i][1],hi=MONT[i+1]?.[1]||3650;tag(Math.floor(mix(lo,hi,.5*(q-MONT[i][0])/.2)),1)}

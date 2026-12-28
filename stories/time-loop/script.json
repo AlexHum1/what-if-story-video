@@ -8,7 +8,7 @@
 ["b4", "Loop three hundred. You flip the table.", "fast", 0.75],
 ["b5", "He puts every single piece back. From memory.", "flat", 1.15],
 ["b6", "Loop three thousand, six hundred and fifty. That's ten years of Tuesdays. And you're actually good now.", "tired", 0.5],
-["c1", "Then you see it. Checkmate in one.", "hush", 0.6],
+["c1", "Then you see it. Checkmate, in one.", "hush", 0.6],
 ["c2", "You reach for your queen, and you drop it. And under the table, there are scratches. Thousands of them.", "hush", 0.6],
 ["c3", "And they're not yours.", "hush", 0.5],
 ["c4", "He's been stuck here way longer than you. So if you win... what happens to him?", "end", 1.0]
