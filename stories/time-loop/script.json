@@ -1,0 +1,15 @@
+[
+["a1", "You just lost to Magnus Carlsen. In four moves.", "shock", 0.55],
+["a2", "Then your alarm goes off... and it's this morning again.", "odd", 0.55],
+["a3", "Same day. Same café. Same Magnus. And the day only ends if you beat him at chess.", "rule", 0.35],
+["b1", "Loop two. You make a run for it. The door leads right back to his table.", "fast", 0.75],
+["b2", "Loop forty. You've memorized every move he makes.", "smug", 0.5],
+["b3", "So he plays a different one. Because he remembers every loop too.", "dread", 0.35],
+["b4", "Loop three hundred. You flip the table.", "fast", 0.75],
+["b5", "He puts every single piece back. From memory.", "flat", 1.15],
+["b6", "Loop three thousand, six hundred and fifty. That's ten years of Tuesdays. And you're actually good now.", "tired", 0.5],
+["c1", "Then you see it. Checkmate in one.", "hush", 0.6],
+["c2", "You reach for your queen, and you drop it. And under the table, there are scratches. Thousands of them.", "hush", 0.6],
+["c3", "And they're not yours.", "hush", 0.5],
+["c4", "He's been stuck here way longer than you. So if you win... what happens to him?", "end", 1.0]
+]
