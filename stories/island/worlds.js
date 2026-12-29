@@ -41,6 +41,7 @@ worlds.isle=island({sky:['#3f9fec','#9fdcfb','#fff3d6'],fog:'#d8f1fb',sand:'#ffe
 worlds.dusk=island({sky:['#5b56b8','#ff9a78','#ffd98a'],fog:'#ffc09a',sand:'#ffd39a',wet:'#d99a72',far:'#a06a92',cloud:'#ffc3a8',water:['#5a6fb8','#ff9f8a'],foam:'#fff0dc',spec:'#884433',home:'#6a4f8f',sunDisc:1,light:{sky:'#ffd9d0',ground:'#d98f7a',amb:1.8,sunCol:'#ffb870',sun:2.6,dir:[-.6,.42,.42]}})
 worlds.night=island({sky:['#141a4f','#2b3a86','#5a62b8'],fog:'#3a4796',sand:'#b9a6b8',wet:'#7f76a8',far:'#2c3470',cloud:'#5a62a8',water:['#1f2f7a','#4a6fc0'],foam:'#c9d6ff',home:'#1c2258',stars:1,light:{sky:'#a9b6ff',ground:'#5f5a94',amb:1.35,sunCol:'#b9c8ff',sun:.9,dir:[-.4,.75,.5],soft:4}})
 worlds.blast=island({sky:['#3a1f3f','#a03a3a','#ff9a4a'],fog:'#c05a48',sand:'#e0a27a',wet:'#a8705a',far:'#6a3448',cloud:'#5a3a50',water:['#4a3a6a','#d8604a'],foam:'#ffd9b0',spec:'#aa4422',lava:1,light:{sky:'#ffc0a0',ground:'#a0505a',amb:1.7,sunCol:'#ff9a5a',sun:2.6,dir:[-.3,.5,.6]}})
+worlds.gale=island({sky:['#1d2447','#34406b','#66759a'],fog:'#4d5b80',sand:'#b5a48f',wet:'#83789a',far:'#39456b',cloud:'#4a5578',water:['#1d3a66','#5488a8'],foam:'#dbe8ff',spec:'#334466',light:{sky:'#b9c8f0',ground:'#6f6a90',amb:1.45,sunCol:'#cdd9ff',sun:1.1,dir:[-.4,.7,.5],soft:4}})
 // The deck of the big ship, along x, with the storm beyond the railing.
 worlds.deck=()=>{let s=worlds.storm(),k=new Kit,w='#fff3df';s.fog.near=20
  for(let i=0;i<22;i++)k.box(30,.1,.3,i%2?'#d9a066':'#c98a5a',0,1.9,-2.4+i*.3,{vary:.04});k.box(30,3.2,.2,w,0,-1.2,-2.6)

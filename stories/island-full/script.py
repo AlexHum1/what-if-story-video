@@ -1,4 +1,4 @@
-"""DRAFT for the full 10 to 15 minute video, not recorded yet; waiting for Alex's go-ahead. The narration. Writes script.json: [name, spoken text, speaker, seconds of silence before it].
+"""The full video's narration (about 12 minutes). Writes script.json: [name, spoken text, speaker, seconds of silence before it].
 Speakers are moods for the one narrator (Aiden); see voice.py. The a lines are the hook: the premise must be clear inside 15 seconds."""
 import json
 from pathlib import Path
