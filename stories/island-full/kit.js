@@ -33,13 +33,13 @@ const CU=(t,w,who,pose,o={})=>sh(t,(u,d,T)=>{let s=scene(w,T);o.lv&&s.level(...o
 const up2={lh:[-118,50],rh:[118,50],lk:'open',rk:'open'},hop=(T,f=9,h=.12)=>h*Math.abs(Math.sin(T*f)),run_=(T,k=1)=>({legs:'walk',lh:[-90+26*Math.sin(T*16),150],rh:[90+26*Math.sin(T*16),150],noblink:1})
 const bubble=(x,y,k,fn,tail=[-150,110])=>{if(k<=0)return;for(let i=0;i<2;i++)dot(x+tail[0]*(1+.32*i)*k,y+tail[1]*(1+.32*i)*k,(17-6*i)*k,'#fffdf6',K,5);group(x,y,k,()=>{let B=[[-120,10,70],[-50,-52,84],[50,-56,84],[126,6,72],[54,54,82],[-54,54,82]];for(let [a,b,r] of B)dot(a,b,r+4,K);for(let [a,b,r] of [...B,[0,0,90]])dot(a,b,r-2,'#fffdf6');fn()})}
 const rewind=u=>{if(u>.7)return;c.save();c.globalAlpha=.75*(1-u/.7);for(let i=0;i<14;i++)box(-10,(rand(i+Math.floor(u*25))*700),1220,4+22*rand(i*3+Math.floor(u*25)),0,i%2?'#ffffff66':'#1d165a66');c.restore();c.globalAlpha=1-ease((u-.4)/.3);for(let d of [0,1])path(`M${570-d*70} 280V395L${500-d*70} 337Z`,'#fff',K,8);c.globalAlpha=1}
-const tag=(text,x,y,k,rz=0,w=0,col='#fffdf6')=>{if(k<=0)return;let W=w||text.length*30+50;group(x,y,k,()=>{box(-W/2,-42,W,84,18,col,K,7);txt(text,-W/2,3,W,46,K)},rz)}
+const tag=(text,x,y,k,rz=0,w=0,col='#fffdf6')=>{if(k<=0)return;let W=w||text.length*33+70;group(x,y,k,()=>{box(-W/2,-42,W,84,18,col,K,7);txt(text,-W/2+26,3,W-52,46,K)},rz)}
 
 // ---------- extra cast
 cast.rubyc={...cast.ruby,top:'#ffc21a',topDark:'#d98a10',topLight:'#ffee9a',kind:'plain',legs:'#3a3f6b'} // Ruby in her yellow raincoat, hood down
 cast.rmom={...cast.ruby,top:'#9a77d8',topDark:'#6d4bab',topLight:'#c3a8f2',legs:'#4a3a78',kind:'momtop'}
 cast.bro={...cast.milo,hairCol:'#d9452f',top:'#58b48c',topDark:'#358263',topLight:'#93dcb9'}
-cast.capt={...cast.mail,skin:'#f3d3b4',shade:'#d79f7c'}
+cast.capt={...cast.mail,kind:'tie',skin:'#f3d3b4',shade:'#d79f7c'}
 const megaphone=()=>group(96,70,1,()=>{path('M-20 -16L70 -56V56L-20 16Z',grad(0,-50,0,50,'#ff8a62','#e4574f','#a92f2a'),K,6);box(-38,-18,22,36,6,'#fff3df',K,5);oval(72,0,14,56,'#fff3df',K,6)},-.1)
 
 // ---------- flat cards: tally marks, mirror, notes, bubbles
@@ -60,6 +60,9 @@ const letter=(k,ch,x0)=>LET[ch].split(' ').forEach((r,j)=>[...r].forEach((b,i)=>
 Object.assign(PROPS,{
  palm:k=>palm_(k),trunk:k=>{for(let i=0;i<10;i++)k.cyl(.225,.25,.4,10,i%2?'#a9713f':'#b9804a',0,i*.36,0,{ao:.1})},
  H:k=>letter(k,'H',-4.3),K:k=>letter(k,'K',-4.3),ELP:k=>{letter(k,'E',-1.9);letter(k,'L',.35);letter(k,'P',2.6)},
+ hutwall:k=>{for(let x of [-1.2,1.2])for(let z of [-.9,.9])k.cyl(.07,.08,1.9,7,'#a9713f',x,0,z);k.box(2.8,.12,2.2,'#c98a5a',0,.34,0);for(let i=0;i<9;i++)k.cyl(.08,.08,1.35,6,i%2?'#d9a05c':'#c98a4a',-1.1+i*.275,.44,-.9);for(let d of [-1,1])for(let i=0;i<6;i++)k.cyl(.08,.08,1.35,6,i%2?'#d9a05c':'#c98a4a',d*1.2,.44,-.75+i*.28)},
+ hutroof:k=>{for(let d of [-1,1])for(let r=0;r<4;r++)for(let i=0;i<9;i++)k.box(.4,.06,.62,['#e0b85a','#cfa045','#eac970'][(i+r)%3],-1.5+i*.375,1.62+r*.24,d*(1.32-r*.36),{rx:d*.6,rz:(rand(i+r*9)-.5)*.14});for(let i=0;i<5;i++)k.cyl(.02,.02,.2,4,'#a9713f',-.9+i*.45,1.55,1.2);for(let i=0;i<5;i++)k.rock(.07,['#ff7fb0','#ffd91a','#22b3c4','#fff','#ff8a62'][i],-.9+i*.45,1.52,1.2,{s:[1,.7,.4]})},
+ lump:k=>k.rock(.16,'#c99a62',0,-.02,0,{s:[.7,.45,1.1],d:1}),
  stone:k=>k.rock(.22,'#a79db0',0,0,0,{d:1,rough:.25,ao:.3}),
  shoe:k=>k.soft(.3,.12,.16,.05,'#fff',0,0,0).box(.34,.04,.18,'#d95a4a',.01,-.03,0).soft(.15,.12,.15,.04,'#fff',-.07,.08,0),
  sock:k=>k.soft(.13,.3,.09,.04,'#f4f7ff',0,.05,0).soft(.24,.12,.09,.04,'#f4f7ff',.06,-.02,0).box(.135,.04,.1,'#e4574f',0,.28,0).box(.135,.04,.1,'#4d9fd6',0,.21,0),
@@ -120,8 +123,8 @@ worlds.jungle=()=>{let s=new T.Scene,k=new Kit;s.background=new T.Color('#16402f
  for(let i=0;i<20;i++)k.rock(1.1+.5*rand(i),['#2f7a42','#3f8f4a','#276a3c'][i%3],-7+14*rand(i+5),4.2+rand(i+9),-7+7*rand(i+17),{d:1,rough:.3});for(let i=0;i<8;i++)k.cyl(.03,.03,1.4+rand(i),5,'#5fa04a',-3+i*.9,2.9,-2.5-rand(i)*2)
  s.add(k.mesh());return s}
 // The cave. The big pale wall at the back is for shadows.
-worlds.cave=()=>{let s=new T.Scene,k=new Kit;s.background=new T.Color('#1d1a3a');lit(s,{sky:'#8f8fd8',ground:'#3a2f5a',amb:.95,sunCol:'#ffe0a8',sun:1.1,dir:[-.2,.35,.9],span:7,at:[0,1,-1],soft:3})
- k.box(14,.1,10,'#6a5f86',0,-.1,0,{vary:.08}).box(12,7,.3,'#8d80ad',0,0,-3.6,{vary:.04});for(let i=0;i<40;i++){let a=i/40*3.4-.13;k.rock(1+.5*rand(i),['#574c78','#4a406a','#665a88'][i%3],Math.cos(a)*5.2,Math.sin(a)*4.4,-3+4.5*rand(i+3),{d:1,rough:.3})}
+worlds.cave=()=>{let s=new T.Scene,k=new Kit;s.background=new T.Color('#1d1a3a');lit(s,{sky:'#8f8fd8',ground:'#3a2f5a',amb:1.35,sunCol:'#ffe0a8',sun:1.6,dir:[-.2,.35,.9],span:7,at:[0,1,-1],soft:3})
+ k.box(14,.1,10,'#6a5f86',0,-.1,0,{vary:.08}).box(12,7,.3,'#b9aad8',0,0,-3.6,{vary:.04});for(let i=0;i<40;i++){let a=i/40*3.4-.13;k.rock(1+.5*rand(i),['#574c78','#4a406a','#665a88'][i%3],Math.cos(a)*5.2,Math.sin(a)*4.4,-3+4.5*rand(i+3),{d:1,rough:.3})}
  for(let i=0;i<9;i++){let x=-4+i*1;k.add(new T.ConeGeometry(.16+.1*rand(i),.7+.8*rand(i),6),'#574c78',x,4.1,-2.6+rand(i+3),{rx:Math.PI});k.rock(.18,'#4a406a',x+.3,.05,-2.8+rand(i+8),{d:1})}
- s.add(k.mesh());return s}
+ s.add(k.mesh({cast:false}));return s}
 })()
