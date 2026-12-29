@@ -1,7 +1,7 @@
 // Timeline, props and effects shared by the wizard story's shots. Times are in seconds and come from the voice.
 const {world,put,card,look,begin,shoot,rand,view,spring,T:THREE_}=W3
 const at={},len={},loud={};let tEnd=0;for(let [n,w,g,L,e] of LINES){tEnd+=g;at[n]=tEnd;len[n]=L;loud[n]=e;tEnd+=L}
-const END=tEnd+2.6,end=n=>at[n]+len[n],part=(n,k)=>at[n]+len[n]*k // part: a share of the way through a line
+const END=tEnd+(window.TAIL||2.6),end=n=>at[n]+len[n],part=(n,k)=>at[n]+len[n]*k // part: a share of the way through a line
 const S=[],shot=(t,fn)=>S.push([t,fn]),before=.18
 // Mouth: follows the loudness while one of the lines is spoken, otherwise rests.
 const say=(T,rest,...ids)=>{for(let n of ids)if(T>=at[n]&&T<end(n)){let a=loud[n],f=(T-at[n])*25,i=Math.floor(f);return Math.min(1,.05+.95*mix(a[i]||0,a[i+1]||0,f-i))}return rest}
