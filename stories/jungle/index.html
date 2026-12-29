@@ -7,5 +7,5 @@
 const load=src=>new Promise((ok,no)=>{let s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.body.append(s)})
 let timer;function draw(){film.render(+seek.value);pos.textContent=(seek.value/25).toFixed(2)+' s'}
 go.onclick=()=>{if(timer){clearInterval(timer);timer=0}else timer=setInterval(()=>{seek.value=(+seek.value+1)%film.total;draw()},40)};seek.oninput=draw
-window.ready=document.fonts.load('800 80px Ink').then(async()=>{for(let f of ['../numbers-3d/world.js','../wizard/kit.js','../cooper/worlds.js','worlds.js','cast.js','shots.js','../winter-crash/film.js'])await load(f);seek.max=film.total-1;if(!location.search.includes('render'))draw()})
+window.ready=document.fonts.load('800 80px Ink').then(async()=>{for(let f of ['../numbers-3d/world.js','../wizard/kit.js','../cooper/worlds.js','worlds.js','cast.js','shots.js','beasts.js','days.js','../winter-crash/film.js'])await load(f);seek.max=film.total-1;if(!location.search.includes('render'))draw()})
 </script>

@@ -1,7 +1,7 @@
 // Every shot of the jungle film. A shot starts at a time taken from the voice; u is seconds since it began, d its length, T the film time.
-// Clip mode: the film ends after the last recorded chapter, so parts can be shown before the rest is animated.
-const FIN=end('a12')+2.4
-const NAMES=[],sh=(name,t,fn)=>{NAMES.push([name,t]);shot(t,fn)}
+// Days 1 to 11 are in days.js; the animals drawn whole are in beasts.js.
+const FIN=end('e22')+4.6
+const NAMES=[],sh=(name,t,fn)=>{NAMES.push([name,t]);shot(t,(u,d,T)=>{if(typeof nPool!=='undefined')nPool=0;fn(u,d,T)})}
 const A=(s,id,o,pose)=>put(s,o.key||id,()=>group(0,252,1,()=>fig(id,{...pose})),{res:2.2,ground:o.y||0,rim:o.rim||['#ffe2b820','#1a204038'],...o})
 const B=(s,id,o,pose)=>card(s,(o.key||id)+'B',400,430,200,520,{res:6,...o},()=>{fig(id,{...pose});if(o.shade){c.save();c.globalCompositeOperation='source-atop';c.fillStyle=o.shade;c.fillRect(-200,-520,400,430);c.restore()}})
 const flat2=(s,key,w,h,o,fn)=>card(s,key,w,h,w/2,h/2,{res:2.4,...o},()=>{fn();if(o.shade){c.save();c.globalCompositeOperation='source-atop';c.fillStyle=o.shade;c.fillRect(-w/2,-h/2,w,h);c.restore()}})
@@ -55,7 +55,7 @@ function caimanJaws(T,g){let up=.62*g,lo=.42*g,t=(n,x0,x1,y,h,s)=>{for(let i=0;i
  for(let i=0;i<7;i++)path(`M${200+i*48} ${-122+i*i*3.4}l20 -30 18 38Z`,'#33422f',O,6)}
 // A giant snake: a thick tube whose pattern slides along it as it crawls
 const snakeTex=(()=>{let m=document.createElement('canvas');m.width=256;m.height=256;let h=c;c=m.getContext('2d');box(0,0,256,256,0,grad(0,0,0,256,'#d2b25e','#6f7a3a','#5c6a34','#d2b25e'));for(let y of [118])path(`M20 ${y}Q64 ${y-58} 108 ${y}Q64 ${y+58} 20 ${y}Z`,'#241c18','#e0c46c',7);for(let y of [118])path(`M148 ${y}Q192 ${y-58} 236 ${y}Q192 ${y+58} 148 ${y}Z`,'#241c18','#e0c46c',7);for(let x of [0,128,256])for(let y of [30,206])oval(x,y,22,17,'#241c18','#e0c46c',5);c.globalAlpha=.16;for(let i=0;i<16;i++)for(let j=0;j<16;j++)path(`M${i*16+(j%2)*8} ${j*16}l8 8 -8 8 -8 -8Z`,null,'#000',2);c.globalAlpha=1;c=h;let t=new THREE.CanvasTexture(m);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t})()
-function snake(s,key,P,r,slide,rep=10){let m=made[key];if(!m){let q=new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(...p))),g=new THREE.TubeGeometry(q,120,r,14),t=snakeTex.clone();t.needsUpdate=true;t.repeat.set(rep,1);m=made[key]=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t}));m.castShadow=m.receiveShadow=true}m.material.map.offset.x=slide;s.add(m);W3.live(m);return m}
+function snake(s,key,P,r,slide,rep=10){let m=made[key];if(!m){let q=new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(...p))),g=new THREE.TubeGeometry(q,120,r,14),t=snakeTex.clone(),pp=g.attributes.position;for(let i=0;i<pp.count;i++){let a=Math.floor(i/15)/120,k=Math.min(1,.12+a*5.5),C=q.getPointAt(Math.min(1,a));if(k<1)pp.setXYZ(i,C.x+(pp.getX(i)-C.x)*k,C.y+(pp.getY(i)-C.y)*k,C.z+(pp.getZ(i)-C.z)*k)};t.needsUpdate=true;t.repeat.set(rep,1);m=made[key]=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t}));m.castShadow=m.receiveShadow=true}m.material.map.offset.x=slide;s.add(m);W3.live(m);return m}
 function snakeHead(T){let H=path('M160 -70C40 -96 -70 -80 -150 -34Q-196 -8 -176 22Q-150 56 -40 66Q60 80 160 70Q196 0 160 -70Z',grad(0,-90,0,80,'#7f9a3c','#5c7a34','#b8b452'));path('M150 -71C40 -96 -70 -80 -150 -34Q-196 -8 -176 22Q-150 56 -40 66Q60 80 150 71',null,O,8);within(H,()=>{path('M-120 -20Q0 -50 160 -20V14Q20 -4 -110 14Z','#241c18');path('M-176 24Q-60 34 160 24',null,O,5)});oval(-78,-24,17,16,'#e0a53a',O,6);oval(-79,-24,4,12,'#0c0a10');oval(-160,-8,5,4,O);let k=Math.max(0,Math.sin(T*9));if(k>.1)path(`M-178 20Q${-200-30*k} 26 ${-214-40*k} 14M${-200-30*k} 24Q${-212-30*k} 30 ${-220-36*k} 36`,null,'#b8323c',5)}
 
 // ---------- The opening

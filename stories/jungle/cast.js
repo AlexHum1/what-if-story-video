@@ -10,6 +10,8 @@ const folk={
  m1:{skin:'#c98f66',sk2:'#94603f',hair:'#2a2020',hair2:'#54413c',top:'#8a7a55',top2:'#5c5038',leg:'#4b4540',leg2:'#322e2b',sh:49,hipw:37,jaw:1.05,style:'short',wear:'coat'},
  m2:{skin:'#a8714e',sk2:'#74492f',hair:'#1f1a1b',hair2:'#453a38',top:'#46677a',top2:'#2c4350',leg:'#38363f',leg2:'#26242b',sh:49,hipw:36,jaw:1.02,style:'short',wear:'shirt'},
  w1:{fem:1,skin:'#c98d68',sk2:'#935f41',hair:'#251a18',hair2:'#54403a',top:'#b5504a',top2:'#7a322f',leg:'#5a4c54',leg2:'#3e343b',sh:41,hipw:35,jaw:.94,style:'bob',wear:'coat'}}
+for(let [n,b,t,u] of [['f1','m1','#6f7f5a','#48543a'],['f2','m2','#a8583e','#733a28'],['f3','m1','#4f6f86','#334a5a']])folk[n]={...folk[b],top:t,top2:u,wear:'work',hair:n==='f3'?'#3a2e2a':folk[b].hair}
+folk.grown={...folk.juliane,top:'#6d8458',top2:'#48593a',leg:'#8a7a5a',leg2:'#5f543c',short:0,wear:'work'}
 function bone(P,w,col,dark,edge=O){let p=new Path2D('M'+P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'));paint(p,null,edge,w+6);paint(p,null,dark,w);c.save();c.translate(-w*.12,-w*.08);paint(p,null,col,w*.7);c.restore()}
 function knee(a,b,l1,l2,dir){let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(l1+l2-.5,Math.hypot(dx,dy)||1),q=(l1*l1-l2*l2+d*d)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-q*q)),L=Math.hypot(dx,dy)||1;return [a[0]+dx/L*q-dy/L*h*dir,a[1]+dy/L*q+dx/L*h*dir]}
 function palm_(x,y,s,a=0,open=0){group(x,y,1,()=>{if(open)for(let i=0;i<4;i++)bone([[0,4],[(i-1.5)*6,22-Math.abs(i-1.5)*2]],5,s.skin,s.sk2);path('M-9 -6Q-11 12 -5 18Q4 22 9 14Q12 2 9 -6Z',s.skin,O,3);bone([[7,2],[12,10]],4.5,s.skin,s.sk2)},a)}
