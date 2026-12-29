@@ -1,7 +1,7 @@
 """Compare voice takes without listening. Usage: python check.py UTMOS_DIR take.wav ...   (UTMOS_DIR holds utmos22_strong.onnx and utmosv2_fold0.onnx from TigreGotico/utmos-onnx)
 v1 and v2 are two naturalness models (1 to 5, higher is better; v1 also shows its worst 5 seconds). drift is how far the pitch wanders between 3.5 s stretches,
 loud how far the level does, and a low voiced share means a whispery or creaky stretch. The last line is what a listener model heard."""
-import sys
+import os, sys
 from pathlib import Path
 import librosa, numpy as np, onnxruntime as ort, soundfile as sf, torch
 from faster_whisper import WhisperModel
@@ -34,7 +34,7 @@ def pit(x,sr):
         tot+=1;y=y-y.mean();F=np.fft.rfft(y,4*n);c=np.fft.irfft(np.abs(F)**2);lo,hi=int(sr/300),int(sr/60);k=lo+np.argmax(c[lo:hi])
         if c[k]>.5*c[0]:v.append(sr/k);vo+=1
     v=np.array(v) if v else np.array([1.]);s=12*np.log2(v/np.median(v));return np.median(v),np.percentile(s,90)-np.percentile(s,10),vo/max(1,tot),20*np.log10(np.sqrt(np.mean(x**2))+1e-9)
-W = WhisperModel('small.en', device='cpu', compute_type='int8'); R=[]
+W = WhisperModel(os.environ.get('WHISPER', 'small.en'), device='cpu', compute_type='int8'); R=[]
 for f in sys.argv[2:]:
     a,sr=sf.read(f);txt=''.join(s.text for s in W.transcribe(r16(a,sr),language='en')[0]).strip()
     L=int(3.5*sr);w=[pit(a[i:i+L],sr) for i in range(0,max(1,len(a)-L//2),L)];m,s,vo,_=pit(a,sr);wf=[x[0] for x in w];lo=[x[3] for x in w]
