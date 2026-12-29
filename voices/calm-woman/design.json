@@ -1,0 +1,6 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "instruct": "An American woman in her forties with a low, calm, intelligent voice, like the host of a serious true crime podcast. Natural and conversational, understated, never theatrical.",
+ "seed": 3,
+ "text": "November, 1971. Ten thousand feet up, in the dark, a man is about to jump out of this airliner. He has two hundred thousand dollars tied to his waist. And nobody on board knows who he really is. In Seattle, he gets the money, and lets the passengers go. Then he orders the crew back into the night, toward Mexico. He sends the last flight attendant to the cockpit. Now he's alone."
+}
