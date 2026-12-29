@@ -13,14 +13,14 @@ L = [
  ('a3', "In his briefcase: red cylinders, wires, a battery.", 'nar', 0.6),
  ('a4', "He wants two hundred thousand dollars, and four parachutes.", 'nar', 0.45),
  ('b1', "In Seattle, he gets both, and lets the passengers go.", 'nar', 0.6),
- ('b2', "Then he orders the crew back into the night, toward Mexico.", 'nar', 0.4),
+ ('b2', "Then he orders the crew back into the night, toward Mexico.", 'nar', 0.5),
  ('b3', "He sends the last flight attendant to the cockpit. Now he's alone.", 'nar', 0.45),
- ('b4', "Around eight o'clock, a warning light comes on. The rear stairs are open.", 'nar', 0.6),
- ('b5', "Minutes later, the tail jerks upward.", 'nar', 0.5),
- ('b6', "When they land in Reno, he's gone.", 'nar', 2.5),
- ('c1', "In 1980, a boy finds fifty-eight hundred dollars of the ransom, buried on a riverbank.", 'nar', 0.7),
+ ('b4', "Around eight o'clock, a warning light comes on. The rear stairs are open.", 'nar', 0.9),
+ ('b5', "Minutes later, the tail jerks upward.", 'nar', 1.3),
+ ('b6', "When they land in Reno, he's gone.", 'nar', 3.0),
+ ('c1', "In 1980, a boy finds fifty-eight hundred dollars of the ransom, buried on a riverbank.", 'nar', 1.0),
  ('c2', "The rest has never been found.", 'nar', 0.45),
- ('c3', "And neither has he.", 'nar', 0.6),
+ ('c3', "And neither has he.", 'nar', 0.8),
 ]
 PARTS = [('h1', 'h2', 'h3'), ('a1', 'a2'), ('a3', 'a4'), ('b1', 'b2', 'b3'), ('b4', 'b5', 'b6'), ('c1', 'c2', 'c3')]
 if __name__ == '__main__':

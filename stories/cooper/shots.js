@@ -59,7 +59,7 @@ sh('purse',PURSE,(u,d,T)=>{ // she does not read it
  let s=sc('cabinday',.85,.85);look([0,1.2,-1.6],[0,1.15,-5],30);let k=ease((u-.25)/.7);flat2(s,'purse',760,620,{x:0,y:1.13,z:-3.4,s:.52,res:4.5,focus:1},()=>{path('M-120 -70Q-110 -230 0 -230Q110 -230 120 -70',null,O,20);path('M-120 -70Q-110 -230 0 -230Q110 -230 120 -70',null,'#7a3a2c',12);path('M-190 -80Q0 -50 190 -80L170 -50H-170Z','#26141a',O,6);group(0,mix(-190,-12,k),.62,()=>note(),.12*(1-k));path('M-200 -78Q0 -34 200 -78L226 190Q0 236 -226 190Z',grad(-200,-80,200,200,'#a5523c','#7f3a2c','#552520'),O,8);path('M-206 -20Q0 20 206 -20',null,'#55252088',5);dot(0,-46,13,'#e4c766',O,5);group(96,mix(-226,-104,Math.min(k,.75)),.66,()=>hand(0,0,folk.anna,0,-1,'#a93a37'))});shoot(s,{blur:15,glow:.28})})
 sh('bomb',at.q1-.4,(u,d,T)=>{ // I have a bomb
  let s=sc('cabinday',.8,.7),k=ease(u/d);look([.24-.08*k,1.0,-2.72-.32*k],[0,.96,-4.7],25);B(s,'cooper',{x:0,y:-.46,z:-4.7,focus:1},{t:T,glasses:1,turn:.32,lean:.05,tilt:.04,shadow:.03,glint:.35,gx:.4*Math.sin(T),mouth:say(T,'flat','q1'),brow:[1,0]});shoot(s,{blur:14,glow:.26});tint('#0d1022',.12*k)})
-sh('fear',part('q1',.78),(u,d,T)=>{ // she understands
+sh('fear',part('q1',.93),(u,d,T)=>{ // she understands
  let s=sc('cabinday',.8,.7),k=ease((u-.1)/.25);look([-.16,1.2,-2.55-.24*u],[0,1.17,-4.6],25);B(s,'anna',{x:0,y:-.22,z:-4.6,focus:1},{t:T,noblink:1,turn:mix(.1,-.4,k),look:[mix(.2,-.7,k),mix(.4,.2,k)],open:mix(.8,1.2,k),brow:[mix(1,8,k),1.1*k],mouth:k>.5?'part':'smile'});shoot(s,{blur:14,glow:.26});tint('#0d1022',.12)})
 sh('case',at.a3+.02,(u,d,T)=>{ // what she sees
  let s=sc('cabinday',.55,.5);look([0,1.17,-1.5-.03*u],[0,1.07,-5],31);let k=ease((u-.05)/.5);flat2(s,'case',1000,680,{x:0,y:1.12,z:-3.4,s:.46,res:4.5,focus:1},()=>{group(0,60,.86,()=>{briefcase(T);if(k<1){c.save();c.globalAlpha=1-k;box(-440,-340,880,570,16,'#120d12');c.restore()}});group(-400,-80,.8,()=>hand(0,0,folk.cooper,-.3))});shoot(s,{blur:16,glow:.24});tint('#0a0c1c',.1)})
@@ -98,7 +98,7 @@ sh('alone',ALONE,(u,d,T)=>{ // alone in the cabin
  let s=sc('cabinnight',.8,.8);look([0,1.58,5.2-.12*u],[0,1.2,-5],32);lampAt(s,0,2.0,-4.4,6,'#ffd9a0');A(s,'cooper',{x:0,y:0,z:-4.6,res:2.4,ground:.01,rim:WARM},{t:T,glasses:1,shadow:.12,mouth:'flat',lh:[-54,8],rh:[54,8]});shoot(s,{glow:.34});curtain(mix(.1,1.02,ease((u-.35)/Math.max(.5,d-.62))));tint('#080a14',.22)})
 
 // ---------- The jump
-const LIGHT=part('b4',.32),OPEN=part('b4',.62)
+const LIGHT=part('b4',.27),OPEN=part('b4',.64)
 sh('gear',at.b4-.45,(u,d,T)=>{ // he straps in
  let s=sc('cabinnight',.7,.7);hold(u,d,[.5,1.35,-1.5],[0,1.1,-4.6],33,.1,-.2);lampAt(s,.2,1.9,-3.9,4.6,'#ffd0a0');let k=Math.sin(T*6)*.5+.5;A(s,'cooper',{x:0,y:0,z:-4.5,res:3.4,ground:.01,rim:WARM},{t:T,glasses:1,pack:1,bag:-1,turn:-.15,nod:5,tilt:-.05,shadow:.08,mouth:'flat',lh:[-16-8*k,-94],rh:[18+8*k,-92],armsFront:1});shoot(s,{glow:.32})})
 sh('light',LIGHT,(u,d,T)=>{ // the warning light
@@ -107,12 +107,12 @@ sh('light',LIGHT,(u,d,T)=>{ // the warning light
  if(on){c.save();c.globalCompositeOperation='screen';dot(600,337,640,radialE(600,337,640,'rgba(255,70,50,.5)','rgba(255,70,50,0)'));c.restore()}else tint('#05070c',.2)})
 sh('open',OPEN,(u,d,T)=>{ // the stair swings down
  let s=sc('under',.9,1),X=30-34*u,k=ease((u-.1)/.8),st=.02+.9*k+.06*Math.exp(-u*2)*Math.sin(u*20),[a,b]=shake(T,.02+.02*k);look([X+20.5+a,-4.4+b,7.4-.5*u],[X+12.6,-1.0,0],36,.05);jet(s,X,0,{t:T,stair:st,lamp:30});shoot(s,{glow:.42});wisps(T,.34,1.8);rain(T,{wind:1.7,fall:.3,n:130,op:.36});for(let i=0;i<7;i++){let q=u*1.3-.5-i*.1;if(q>0&&q<1.2){let [x,y]=proj(X+13+q*9,-2.4-q*1.4+Math.sin(i*4)*.5,Math.cos(i*3)*.7);group(x,y,1.1-q*.4,()=>box(-13,-9,26,18,1,'#e9e3d2',O,2.5),q*9+i)}}})
-sh('steps',at.b5-.5,(u,d,T)=>{ // he walks down into the wind
+sh('steps',at.b5-.95,(u,d,T)=>{ // he walks down into the wind
  let s=sc('under',.85,1),X=30-34*u,q=1.6+1.3*ease(u/d),[a,b]=shake(T,.02),st=.92+.05*q;look([X+20.6+a,-2.7+b,2.5],[X+13.2,-1.85,0],30,-.03);jet(s,X,0,{t:T,stair:st,lamp:26});let [x,y]=steps(X,0,st,q);A(s,'cooper',{x,y,z:0,res:3.6,blob:0,rim:['#ffd9a055','#05070c44']},{t:T,...JUMPER,turn:.15,shadow:.08,lean:.04*Math.sin(T*4),lh:[-70,-64],rh:[70,-62],feet:[[-18,-10*Math.max(0,Math.sin(T*6))],[20,-10*Math.max(0,-Math.sin(T*6))]]});shoot(s,{glow:.4});wisps(T,.36,2);rain(T,{wind:1.8,fall:.35,n:140,op:.38})})
 const JERK=part('b5',.55)
 sh('jerk',JERK,(u,d,T)=>{ // the tail jerks upward
  let s=sc('air',1,1.1),X=30-34*u,h=Math.max(0,u-.22),kick=.13*Math.exp(-h*2.2)*Math.sin(Math.min(1.57,h*9))*(h>0),[a,b]=shake(T,.02+.16*Math.exp(-h*4)*(h>0));look([X+20+a,-.2+b,18],[X+12,-1.5-1.6*Math.min(1,h),0],32,.02);jet(s,X,0,{t:T,rz:kick,stair:h>0?.9-.75*Math.min(1,h*5)*Math.exp(-h*2.4):.98,lamp:26,k:1.1});if(h>0&&h<2){let x=X+14.6+3.4*h,y=-3.4-.8*h-1.5*h*h;A(s,'cooper',{x,y,z:.6,rz:-1.5*h,res:3,blob:0,s:1.05,rim:COLDR},{t:T,...JUMPER,lh:[-100,-150],rh:[104,-140],feet:[[-54,-10],[58,-24]]})}else if(h<=0){let [x,y]=steps(X,0,.98,2.9);A(s,'cooper',{x,y,z:0,res:2.4,blob:0,rim:COLDR},{t:T,...JUMPER,lean:.12,lh:[-70,-50],rh:[70,-50]})}shoot(s,{glow:.4});wisps(T,.3,1.6);rain(T,{wind:1.6,fall:.3,n:130,op:.36});caption('8:13 PM',u-.2,2.2)})
-const FALL=end('b5')+.35,DARK=at.b6-.5
+const FALL=end('b5')+1.0,DARK=at.b6-.5
 sh('fall',FALL,(u,d,T)=>{ // and he is gone
  let s=sc('forest',1.3,1.5);s.fog.far=230;look([0,96-13*u,-34],[0,0,-46],46,.1*u);let q=u/d;shoot(s,{glow:.24});wisps(T,.42*(1-q*.4),.35,'92,108,146');for(let i=0;i<5;i++){let k=((u*.9+i/5)%1);c.save();c.globalAlpha=.5*Math.sin(k*3.14);dot(600+260*Math.cos(i*2.4)*(.3+1.8*k),337+190*Math.sin(i*2.4)*(.3+1.8*k),120+430*k,radialE(600+260*Math.cos(i*2.4)*(.3+1.8*k),337+190*Math.sin(i*2.4)*(.3+1.8*k),120+430*k,'rgba(84,100,140,.6)','rgba(84,100,140,0)'));c.restore()}group(600+40*q,337+70*q,mix(.85,.10,Math.sqrt(q)),()=>{c.globalAlpha=1-.75*Math.max(0,q-.55)/.45;fig('cooper',{t:T,...JUMPER,back:1,hip:[0,0],lh:[-118,-190],rh:[118,-186],feet:[[-84,190],[88,176]]})},.5+1.1*u);rain(T,{wind:.05,fall:-1.4,n:90,op:.3});toBlack(u,d,.4)})
 sh('reno',DARK,(u,d,T)=>{ // Reno

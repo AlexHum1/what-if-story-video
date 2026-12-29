@@ -24,7 +24,7 @@ for ids in PARTS+[('q1',)]:
         near = [w.start for w in words if re.sub(r'\W', '', w.word).lower() == first]; t = min(near, key=lambda x: abs(x-guess)) if near else guess
         lo, hi = max(0, int((t-.75)*100)), int((t+.2)*100); cuts.append(int((lo+np.argmin(env[lo:hi]))*h))
     for i, b, e in zip(ids, cuts, cuts[1:]+[len(a)]): clips[i] = (a[b:e], sr)
-def tighten(b, sr, most=.36, pace=1.06):  # shorten long pauses to `most` seconds, then speed the reading up very slightly
+def tighten(b, sr, most=.6, pace=1.):  # shorten pauses over `most` seconds; pace other than 1 changes the reading speed
     h = int(.01*sr); quiet = np.array([np.abs(b[i:i+h]).max() < .03*np.abs(b).max() for i in range(0, len(b), h)]); parts, i = [], 0
     while i < len(quiet):
         j = i
@@ -32,7 +32,9 @@ def tighten(b, sr, most=.36, pace=1.06):  # shorten long pauses to `most` second
         x = b[i*h:j*h]
         if quiet[i] and len(x) > most*sr: n = int(most*sr/2); k = int(.01*sr); x = np.concatenate([x[:n-k], x[n-k:n]*np.linspace(1, 0, k)+x[-n-k:-n]*np.linspace(0, 1, k), x[-n:]])
         parts.append(x); i = j
-    x = np.concatenate(parts).astype(np.float32); r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={pace}', '-f', 'f32le', '-'], input=x.tobytes(), capture_output=True, check=True)
+    x = np.concatenate(parts).astype(np.float32)
+    if pace == 1: return x
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', f'atempo={pace}', '-f', 'f32le', '-'], input=x.tobytes(), capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32).copy()
 rows, missing = [], []
 for name, words, who, gap in L:
@@ -40,7 +42,7 @@ for name, words, who, gap in L:
         n = round(.35+.34*len(words.split()), 3); missing.append(name); rows.append([name, who, gap, n, [round(abs(np.sin(i*1.1)), 2) for i in range(int(n*25)+1)]]); continue
     a, sr = clips[name]; h = int(.01*sr); peak = np.abs(a).max(); loud = [np.abs(a[i:i+h]).max() >= .025*peak for i in range(0, len(a), h)]
     first, last = loud.index(True), len(loud)-1-loud[::-1].index(True); b = a[max(0, first-3)*h:(last+9)*h].copy(); n = int(.03*sr); b[-n:] *= np.linspace(1, 0, n); b[:n//4] *= np.linspace(0, 1, n//4)
-    b = tighten(b, sr)
+    if who == 'nar': b = tighten(b, sr)
     sf.write(out/f'{name}.wav', b/np.abs(b).max()*.8, sr); w = sr//25; e = np.array([np.sqrt(np.mean(b[i:i+w]**2)) for i in range(0, len(b), w)]); e = np.clip(e/np.percentile(e, 92), 0, 1)
     rows.append([name, who, gap, round(len(b)/sr, 3), [round(float(x), 2) for x in e]]); print(name, rows[-1][3])
 (out/'lines.js').write_text('// Made by fit.py: name, speaker, silence before, length, loudness per frame\nconst LINES='+json.dumps(rows, separators=(',', ':'))+'\n')
