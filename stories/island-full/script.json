@@ -2,7 +2,7 @@
 ["a1", "A giant wave hits the ship. Everybody runs.", "tense", 0.12],
 ["a2", "Hold on!", "shout", 0.1],
 ["a3", "You slip, you fall, and somebody grabs your hand.", "cheer", 0.1],
-["a4", "You wake up on a tiny island. No phone. No map. And the only other person here...", "n", 0.15],
+["a4", "You wake up on a tiny island. And the only other person here...", "n", 0.15],
 ["a5", "is your crush.", "n", 0.1],
 ["b1", "Okay. Let's go back a few hours.", "n", 1.0],
 ["b2", "It's the big school trip. The whole school is on one gigantic ship. There's a pool, a pizza bar, and a teacher who's already seasick.", "n", 0.4],

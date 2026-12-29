@@ -28,7 +28,7 @@ shot(GRAB-.14,grabHand)
 const intoSea=(u,d,T)=>{ // and into the sea together
  let s=world('storm');level(s);s.sea(T*1.3);look([.2,1.5,6.4],[0,1.0,0],46,.1);prop(s,'surge','surge',{x:1,y:-2.4,z:-8,s:[1,.95,1]});let y=2.6-5.2*u-3*u*u;if(y>-1.3){Z(s,{x:-.5,y,z:.5,s:1,rz:.5,blob:0,res:2.6},{...OFF,t:T,noblink:1,wide:1,mouth:'shout',brow:[18,18,0],legs:'fly',lh:[-124,20],rh:[116,130],lk:'open'});someone(s,{x:.5,y:y+.15,z:.45,s:.92,rz:-.35},T)}splash(s,'sea',0,0,.7,u-.3,1.8,18);shoot(s,{glow:.15});rain(T);if(u>.45)tint('#0f2f55',ease((u-.45)/.15)*.9)}
 shot(end('a3')-.42,intoSea)
-const WK=part('a4',.33),CL=part('a4',.62)
+const WK=part('a4',.36),CL=part('a4',.59)
 shot(at.a4-.12,(u,d,T)=>{ // a tiny island
  let s=isle('isle',T),q=ease(u/d);glide(q,[[3,10.5,24],[-.4,1,-3],40],[[1.4,5.2,13.6],[-.2,.8,-1.4],40]);Z(s,{x:-1.0,y:-.68,z:1.6,s:1,rz:1.5,res:1.4,blob:0},{...OFF,t:0,open:0,mouth:'flat'});someone(s,{x:1.0,y:-.6,z:1.6,s:.92,rz:-1.5},T);shoot(s);if(u<.35)tint('#ffffff',1-u/.35)})
 shot(WK,(u,d,T)=>{ // face first

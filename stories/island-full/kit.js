@@ -90,7 +90,7 @@ Object.assign(PROPS,{
 // sail and flag, drawn flat. bite 0 to 1 takes a mouthful out of the sail.
 const sail=(s,x,y,z,o={})=>card(s,'sail',420,460,210,440,{x,y,z,res:1.8,s:1,rz:o.rz||0,ry:o.ry||0},()=>{c.save();path('M-190 -400H190L170 -90Q0 -40 -170 -90Z',grad(0,-400,0,-60,'#fffaf0','#f3dcb8'),K,8);path('M-120 -330L-60 -270M-60 -330L-120 -270',null,'#d9b98a',8);group(40,-230,1.3,()=>star(0,0,52,{face:1}));if(o.bite){c.globalCompositeOperation='destination-out';for(let i=0;i<5;i++)dot(120-10*i,-400+i*75,85,'#000');c.globalCompositeOperation='source-over'}c.restore()})
 const flag=(s,x,y,z)=>card(s,'flag',220,130,20,65,{x,y,z,res:2,s:1},()=>path(`M0 -45Q60 ${-65+12*Math.sin(TT*8)} 110 -40T190 -30L190 40Q130 ${20+12*Math.sin(TT*8)} 90 45T0 45Z`,'#e4574f',K,7))
-const sharkAt=(s,x,y,z,k,jaw=.3,o={})=>card(s,'shark',640,640,320,350,{x,y,z,res:1.8,s:k,rz:o.rz||0,focus:o.focus},()=>{shark(jaw);o.sad&&(path('M-120 -150L-60 -176M120 -150L60 -176',null,K,12),dot(-120,-60,14,'#8fd4ff',K,4))})
+const sharkAt=(s,x,y,z,k,jaw=.3,o={})=>card(s,'shark',640,640,320,350,{x,y,z,res:1.8,s:k,rz:o.rz||0,focus:o.focus},()=>{shark(jaw);o.sad&&(path('M-134 -158L-54 -122M134 -158L54 -122',null,'#7d92b5',26),path('M-134 -134L-62 -168M134 -134L62 -168',null,K,15),dot(-120,-60,14,'#8fd4ff',K,4))})
 
 // ---------- places
 ;(()=>{const {worlds,Kit,T,sky,lights}=W3

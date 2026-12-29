@@ -7,7 +7,7 @@ S = """
 a1|tense|.12|A giant wave hits the ship. Everybody runs.
 a2|shout|.1|Hold on!
 a3|cheer|.1|You slip, you fall, and somebody grabs your hand.
-a4|n|.15|You wake up on a tiny island. No phone. No map. And the only other person here...
+a4|n|.15|You wake up on a tiny island. And the only other person here...
 a5|n|.1|is your crush.
 # Before the wave
 b1|n|1.0|Okay. Let's go back a few hours.
