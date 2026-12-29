@@ -91,5 +91,5 @@ def soundtrack(path, q):
     hold(C['walk']-.5, C['title']+.5, (26, 38, 45, 53, 62), .17, 1.4, 1.8); [M(t, piano(m, 3.4), .10, .2) for t, m in zip((C['promise']+.1, end_['c2']+.15, end_['c2']+.95, C['walk']+.5, C['walk']+1.4, C['walk']+2.3, C['walk']+3.2, C['title']+.25), (65, 64, 57, 62, 65, 69, 64, 62))]; M(C['title'], boom(2.2, 29), .32)
     music = room(music, 2.6, .5); fx = room(fx, 1.1, .16)
     w = int(.16*SR); k = np.hanning(w//16); f = np.convolve(talk[::16], k/k.sum(), 'same').repeat(16)[:N]; duck = np.ones(N, np.float32); duck[:len(f)] = 1-f
-    out = voice+music*(.42+.58*duck)*.62+fx*(.34+.66*duck)*.8; fade = np.ones(N); n = int(.7*SR); fade[-n:] = np.linspace(1, 0, n)
+    out = voice+music*(.34+.66*duck)*.62+fx*(.26+.74*duck)*.8; fade = np.ones(N); n = int(.7*SR); fade[-n:] = np.linspace(1, 0, n)
     out *= fade; print('voice over the rest while speaking, dB:', round(20*np.log10(np.sqrt(np.mean(voice[:, talk > 0]**2))/np.sqrt(np.mean((out-voice*fade)[:, talk > 0]**2))), 1)); sf.write(path, (out/max(1, np.abs(out).max())).T, SR)

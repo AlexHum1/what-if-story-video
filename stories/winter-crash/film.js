@@ -1,5 +1,5 @@
 // Puts the shots in order and draws any frame: picture, muted grade, grain, wide-screen bars.
-const film=(()=>{S.sort((a,b)=>a[0]-b[0]);const total=Math.round(FIN*25)
+const film=(()=>{S.forEach((s,i)=>{if(i&&s[0]<S[i-1][0]+.2)throw Error('Shot '+i+' starts before the one ahead of it has been seen')});const total=Math.round(FIN*25)
 const grain=[0,1,2,3].map(n=>{let m=document.createElement('canvas');m.width=m.height=256;let g=m.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<65536;i++){let v=255*W3.rand(i+n*70001);d.data.set([v,v,v,255],i*4)}g.putImageData(d,0,0);return m})
 function render(f){let T=f/25,i=S.length-1;while(i&&S[i][0]>T+.001)i--
  let a=S[i][0],b=i+1<S.length?S[i+1][0]:FIN;begin();nHalo=0
