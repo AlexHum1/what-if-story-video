@@ -3,6 +3,7 @@ Usage: python fit.py RAW_DIR [WHISPER_MODEL]. Word times come from faster-whispe
 Prints what was heard, so a wrong word shows up. Parts without a take get an estimated length so the pictures can be previewed."""
 import json, re, subprocess, sys
 from pathlib import Path
+from types import SimpleNamespace
 import numpy as np, soundfile as sf
 from script import L, PARTS
 here = Path(__file__).parent; raw, out = Path(sys.argv[1]), here/'voice'; out.mkdir(exist_ok=True)
@@ -11,11 +12,15 @@ for ids in PARTS:
     f = raw/f'{ids[0]}.wav'
     if not f.exists(): continue
     a, sr = sf.read(f); cuts = [0]
-    if asr is None:
-        from faster_whisper import WhisperModel
-        asr = WhisperModel(sys.argv[2] if len(sys.argv) > 2 else 'small.en', device='cpu', compute_type='int8')
-    m = int(len(a)*16000/sr); z = np.fft.rfft(a)[:m//2+1]; z = np.pad(z, (0, m//2+1-len(z))); a16 = (np.fft.irfft(z, m)*m/len(a)).astype(np.float32)
-    words = [w for s in asr.transcribe(a16, language='en', word_timestamps=True)[0] for w in s.words]
+    memo = raw/f'{ids[0]}.words.json'  # heard once per take
+    if memo.exists() and memo.stat().st_mtime > f.stat().st_mtime: words = [SimpleNamespace(word=w, start=t) for w, t in json.loads(memo.read_text())]
+    else:
+        if asr is None:
+            from faster_whisper import WhisperModel
+            asr = WhisperModel(sys.argv[2] if len(sys.argv) > 2 else 'small.en', device='cpu', compute_type='int8')
+        m = int(len(a)*16000/sr); z = np.fft.rfft(a)[:m//2+1]; z = np.pad(z, (0, m//2+1-len(z))); a16 = (np.fft.irfft(z, m)*m/len(a)).astype(np.float32)
+        words = [w for s in asr.transcribe(a16, language='en', word_timestamps=True)[0] for w in s.words]
+        memo.write_text(json.dumps([(w.word, float(w.start)) for w in words]))
     print(ids[0], round(len(a)/sr, 2), 's:', ''.join(w.word for w in words).strip())
     h = int(.01*sr); env = np.convolve([np.sqrt(np.mean(a[i:i+h]**2)) for i in range(0, len(a)-h, h)], np.ones(9)/9, 'same')
     total = sum(len(text[i]) for i in ids); done = 0

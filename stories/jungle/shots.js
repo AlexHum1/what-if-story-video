@@ -1,6 +1,6 @@
 // Every shot of the jungle film. A shot starts at a time taken from the voice; u is seconds since it began, d its length, T the film time.
 // Days 1 to 11 are in days.js; the animals drawn whole are in beasts.js.
-const FIN=end('e22')+4.6
+const FIN=end('e22')+6.4
 const NAMES=[],sh=(name,t,fn)=>{NAMES.push([name,t]);shot(t,(u,d,T)=>{if(typeof nPool!=='undefined')nPool=0;fn(u,d,T)})}
 const A=(s,id,o,pose)=>put(s,o.key||id,()=>group(0,252,1,()=>fig(id,{...pose})),{res:2.2,ground:o.y||0,rim:o.rim||['#ffe2b820','#1a204038'],...o})
 const B=(s,id,o,pose)=>card(s,(o.key||id)+'B',400,430,200,520,{res:6,...o},()=>{fig(id,{...pose});if(o.shade){c.save();c.globalCompositeOperation='source-atop';c.fillStyle=o.shade;c.fillRect(-200,-520,400,430);c.restore()}})
